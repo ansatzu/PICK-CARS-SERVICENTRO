@@ -1,0 +1,36 @@
+{
+  "entities": {
+    "FichaInspeccion": {
+      "title": "FichaInspeccion",
+      "description": "Un registro de inspección de vehículo.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "cliente": { "type": "object" },
+        "vehiculo": { "type": "object" },
+        "inspeccionExterior": { "type": "object" },
+        "revisionChasis": { "type": "object" },
+        "suspensionDireccion": { "type": "object" },
+        "sistemaFrenos": { "type": "object" },
+        "motor": { "type": "object" },
+        "transmision": { "type": "object" },
+        "sistemaElectrico": { "type": "object" },
+        "mantencionesRealizadas": { "type": "array" },
+        "otraMantencion": { "type": "string" },
+        "repuestos": { "type": "array" },
+        "manoDeObra": { "type": "array" },
+        "observacionesTecnico": { "type": "string" },
+        "costos": { "type": "object" },
+        "entrega": { "type": "object" },
+        "fechaModificacion": { "type": "string" }
+      },
+      "required": ["id"]
+    }
+  },
+  "firestore": {
+    "/fichas/{fichaId}": {
+      "schema": { "$ref": "#/entities/FichaInspeccion" },
+      "description": "Colección principal de Fichas"
+    }
+  }
+}

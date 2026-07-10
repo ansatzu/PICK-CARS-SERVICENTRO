@@ -1,0 +1,6 @@
+{
+  "name": "Inspección y Recepción Vehicular",
+  "description": "Formulario profesional y completo para el registro de inspección, diagnóstico, mantenimiento y reparación de vehículos para talleres mecánicos, concesionarios y centros de inspección.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
