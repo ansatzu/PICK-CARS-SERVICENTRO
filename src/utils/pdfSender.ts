@@ -286,7 +286,19 @@ export async function sendInspectionEmail(
       }),
     });
 
-    const result = await response.json();
+    const responseText = await response.text();
+    let result: any = {};
+    try {
+      result = JSON.parse(responseText);
+    } catch (e) {
+      if (responseText.includes("<!DOCTYPE") || responseText.includes("<html") || responseText.includes("The page")) {
+        throw new Error(
+          `El servidor de Vercel devolvió una página HTML en lugar de JSON (Status ${response.status}). Asegúrese de haber configurado las funciones serverless de Vercel y las variables GMAIL_USER y GMAIL_APP_PASSWO en el panel de Vercel.`
+        );
+      }
+      throw new Error(`Error al procesar la respuesta del servidor (${response.status}): ${responseText || response.statusText}`);
+    }
+
     if (!response.ok) {
       throw new Error(result.error || "No se pudo procesar el envío del correo.");
     }

@@ -21,11 +21,12 @@ app.post("/api/send-email", async (req: express.Request, res: express.Response) 
     return res.status(400).json({ error: "No se proporcionaron datos de PDF." });
   }
 
-  const recipientEmail = "pickcars2026@gmail.com";
+  const recipientEmail = process.env.NOTIFICATION_EMAIL || "pickcars2026@gmail.com";
   
   // Custom Gmail Credentials from Secrets (as configured in screenshot)
-  const gmailUser = process.env.GMAIL_USER || process.env.SMTP_USER || "";
-  const gmailPass = process.env.GMAIL_APP_PASSWO || process.env.GMAIL_APP_PASSWORD || process.env.SMTP_PASS || "";
+  const gmailUser = (process.env.GMAIL_USER || process.env.SMTP_USER || "").trim();
+  const rawPass = process.env.GMAIL_APP_PASSWORD || process.env.GMAIL_APP_PASSWO || process.env.SMTP_PASS || "";
+  const gmailPass = rawPass.replace(/\s+/g, "");
 
   // Resend and other SMTP settings fallbacks
   const resendApiKey = process.env.RESEND_API_KEY;
@@ -50,7 +51,7 @@ app.post("/api/send-email", async (req: express.Request, res: express.Response) 
 
       const mailOptions = {
         from: `"Pick Cars Servicentro" <${gmailUser}>`,
-        to: "pickcars2026@gmail.com",
+        to: recipientEmail,
         subject: `Formulario de Inspección - Ficha ${fichaId || ""} - ${clientName || ""} - ${patente || ""}`,
         html: `
           <div style="font-family: Arial, sans-serif; max-width: 650px; margin: 0 auto; color: #1e293b; line-height: 1.5;">
